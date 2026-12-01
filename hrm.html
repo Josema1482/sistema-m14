@@ -852,6 +852,10 @@ iframe {
         <label for="restos">Restos</label>
         <label class="restos-opcion"><input type="checkbox" id="restos"> Sí</label>
     </div>
+                <div class="field" id="largoRestoCampo" style="display:none">
+                    <label for="largoResto">Largo del resto (mm)</label>
+                    <input type="number" step="any" min="0" id="largoResto" placeholder="Sin informar" disabled>
+                </div>
 
     <div class="field field-button">
             <label>&nbsp;</label>
@@ -1057,6 +1061,10 @@ iframe {
                     <label for="editRestos">Restos</label>
                     <label class="restos-opcion"><input type="checkbox" id="editRestos"> Sí</label>
                 </div>
+                <div class="field" id="editLargoRestoCampo" style="display:none">
+                    <label for="editLargoResto">Largo del resto (mm)</label>
+                    <input type="number" step="any" min="0" id="editLargoResto" placeholder="Sin informar" disabled>
+                </div>
 
             </div>
         </div>
@@ -1240,6 +1248,21 @@ const tabla =
 let idAEliminar = null;
 let idAEditar = null;
 const registrosHRM = new Map();
+
+function sincronizarResto(checkId, inputId){
+    const activo = document.getElementById(checkId).checked;
+    document.getElementById(inputId + "Campo").style.display = activo ? "flex" : "none";
+    document.getElementById(inputId).disabled = !activo;
+}
+function valorResto(checkId, inputId){
+    const input = document.getElementById(inputId);
+    return document.getElementById(checkId).checked && Number(input.value) > 0 ? Number(input.value) : null;
+}
+for(const [checkId, inputId] of [["restos","largoResto"],["editRestos","editLargoResto"]]){
+    document.getElementById(checkId).addEventListener("change", () => sincronizarResto(checkId,inputId));
+    sincronizarResto(checkId,inputId);
+}
+
 
 
 
@@ -1638,6 +1661,7 @@ form.addEventListener(
 
                 restos:
                     document.getElementById("restos").checked,
+                largoResto: valorResto("restos", "largoResto"),
 
 
                 certificado:"",
@@ -1650,6 +1674,7 @@ form.addEventListener(
 
 
         form.reset();
+        sincronizarResto("restos", "largoResto");
 
 
     }
@@ -1683,6 +1708,8 @@ window.editarRegistro = (id) => {
     document.getElementById("editDeposito").value = registro.deposito ?? "";
     document.getElementById("editColada").value = registro.colada ?? "";
     document.getElementById("editRestos").checked = registro.restos === true;
+    document.getElementById("editLargoResto").value = registro.restos === true && Number(registro.largoResto) > 0 ? registro.largoResto : "";
+    sincronizarResto("editRestos", "editLargoResto");
 
     document.getElementById("modalEditar").style.display = "flex";
 };
@@ -1714,6 +1741,7 @@ window.guardarEdicion = async () => {
         return;
     }
 
+    if(document.getElementById("editRestos").checked && !document.getElementById("editLargoResto").reportValidity()) return;
     const datos = {
         hrm: hrm,
         material: document.getElementById("editMaterial").value.trim(),
@@ -1728,7 +1756,8 @@ window.guardarEdicion = async () => {
         proveedor: document.getElementById("editProveedor").value.trim(),
         deposito: document.getElementById("editDeposito").value.trim(),
         colada: document.getElementById("editColada").value.trim(),
-        restos: document.getElementById("editRestos").checked
+        restos: document.getElementById("editRestos").checked,
+        largoResto: valorResto("editRestos", "editLargoResto")
     };
 
     const camposNumericos = [
@@ -2044,6 +2073,9 @@ function textoHRM(data){
     agregarDato(lineas, "Depósito", data.deposito);
     agregarDato(lineas, "Colada", data.colada);
     lineas.push(`Restos: ${data.restos === true ? "Sí" : "No"}`);
+    if(data.restos === true){
+        lineas.push(Number(data.largoResto) > 0 ? `Largo del resto: ${Number(data.largoResto)} mm` : "Largo del resto: Sin informar");
+    }
     
    
     if(data.certificado){
