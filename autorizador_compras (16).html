@@ -1,0 +1,610 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autorizador de Compras</title><style>
+
+/* ==================================
+   GENERAL
+================================== */
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    font-family:"Segoe UI", Tahoma, Geneva, sans-serif;
+    margin:30px;
+    background:#eef2f7;
+    color:#1f2937;
+}
+
+
+/* ==================================
+   CABECERA
+================================== */
+
+.app-header {
+    background:white;
+    padding:18px 22px;
+    margin-bottom:20px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+}
+
+.app-title {
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.app-icon {
+    width:48px;
+    height:48px;
+    border-radius:10px;
+    background:#334e68;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:700;
+}
+
+.app-icon svg {
+    width:30px;
+    height:30px;
+    color:white;
+}
+
+.app-title h1 {
+    margin:0;
+    font-size:23px;
+    color:#243b53;
+}
+
+.app-title p {
+    margin:3px 0 0 0;
+    color:#829ab1;
+    font-size:13px;
+}
+
+.app-status {
+    font-size:13px;
+    font-weight:600;
+    color:#16a34a;
+    background:#f0fdf4;
+    padding:8px 12px;
+    border-radius:20px;
+}
+
+
+/* ==================================
+   FORMULARIO
+================================== */
+
+form {
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+}
+
+.form-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.form-header h3 {
+    margin:0;
+    font-size:17px;
+    color:#243b53;
+}
+
+.form-header p {
+    margin:3px 0 0 0;
+    font-size:12px;
+    color:#94a3b8;
+}
+
+.form-actions {
+    display:flex;
+    gap:8px;
+}
+
+
+/* ==================================
+   CAMPOS
+================================== */
+
+.form-fields {
+    display:grid;
+
+    grid-template-columns:
+        100px
+        minmax(170px,1.5fr)
+        repeat(8,minmax(75px,1fr))
+        minmax(150px,1.3fr)
+        auto;
+
+    gap:10px;
+    align-items:end;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+
+.field label {
+    font-size:11px;
+    font-weight:600;
+    color:#64748b;
+    margin-bottom:5px;
+    text-transform:uppercase;
+}
+
+input {
+    padding:9px 10px;
+    margin:0;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    font-family:inherit;
+    font-size:14px;
+    background:white;
+    transition:0.2s;
+}
+
+input:focus {
+    outline:none;
+    border-color:#4a6fa5;
+    box-shadow:0 0 0 3px rgba(74,111,165,0.15);
+}
+
+.field input {
+    width:100%;
+}
+
+.field-important input {
+    font-weight:700;
+    background:#f8fafc;
+}
+
+
+/* ==================================
+   BOTONES
+================================== */
+
+button {
+    padding:9px 14px;
+    border:none;
+    border-radius:7px;
+    cursor:pointer;
+    color:white;
+    font-family:inherit;
+    font-weight:600;
+    font-size:13px;
+    transition:0.15s;
+}
+
+button:hover {
+    transform:translateY(-1px);
+    filter:brightness(0.95);
+}
+
+button:active {
+    transform:translateY(0);
+}
+
+.add-btn {
+    background:#2563eb;
+}
+
+.delete-btn {
+    background:#dc2626;
+}
+
+.upload-btn {
+    background:#16a34a;
+}
+
+.view-btn {
+    background:#64748b;
+}
+
+.order-btn {
+    background:#7c3aed;
+}
+
+.fix-btn {
+    background:#059669;
+}
+
+/* Casilla Restos */
+.field-restos .restos-opcion{display:flex;align-items:center;gap:8px;min-height:37px;font-size:13px;font-weight:600;color:#243b53;text-transform:none;margin:0}
+.field-restos .restos-opcion input{width:18px;height:18px;margin:0;accent-color:#2563eb}
+.field-button button {
+    height:37px;
+    white-space:nowrap;
+}
+
+
+/* ==================================
+   BUSCADOR
+================================== */
+
+.filtro-container {
+    background:white;
+    padding:14px;
+    margin-bottom:12px;
+    border-radius:10px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.06);
+}
+
+#buscador {
+    flex:1;
+    padding:11px 12px;
+    font-size:15px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+}
+
+.filtro-container button {
+    background:#64748b;
+}
+
+
+/* ==================================
+   TABLA
+================================== */
+
+.table-container {
+    max-height:700px;
+    overflow:auto;
+    border-radius:12px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    background:white;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th {
+    background:#334e68;
+    color:white;
+    padding:11px 8px;
+    font-size:13px;
+    font-weight:600;
+    text-align:center;
+    white-space:nowrap;
+}
+
+td {
+    padding:10px 8px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:center;
+    font-size:13px;
+}
+
+thead th {
+    position:sticky;
+    top:0;
+    z-index:5;
+}
+
+tbody tr:nth-child(even) {
+    background:#f8fafc;
+}
+
+tbody tr:hover {
+    background:#eef4fb;
+}
+
+td span {
+    display:block;
+    width:100%;
+    padding:3px;
+}
+
+
+
+/* ==================================
+   EDITAR REGISTRO
+================================== */
+.edit-btn {
+    background:#2563eb;
+}
+
+.actions-cell {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    white-space:nowrap;
+}
+
+.modal-edit {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,0.60);
+    backdrop-filter:blur(4px);
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+    padding:20px;
+}
+
+.modal-edit-content {
+    width:min(900px,100%);
+    max-height:calc(100vh - 40px);
+    overflow:auto;
+    background:white;
+    border-radius:14px;
+    box-shadow:0 18px 45px rgba(0,0,0,0.22);
+}
+
+.modal-edit-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:20px 22px 16px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.modal-edit-header h3 {
+    margin:0;
+    color:#243b53;
+    font-size:18px;
+}
+
+.modal-edit-header p {
+    margin:4px 0 0;
+    color:#94a3b8;
+    font-size:12px;
+}
+
+.modal-close {
+    width:34px;
+    height:34px;
+    padding:0;
+    border-radius:8px;
+    background:#eef2f7;
+    color:#64748b;
+    font-size:20px;
+}
+
+.modal-edit-body {
+    padding:20px 22px;
+}
+
+.edit-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+}
+
+.edit-grid .field-wide {
+    grid-column:span 2;
+}
+
+.modal-edit-footer {
+    display:flex;
+    justify-content:flex-end;
+    gap:9px;
+    padding:16px 22px 20px;
+    border-top:1px solid #e5e7eb;
+    background:#fafcff;
+}
+
+.btn-save-edit {
+    background:#2563eb;
+}
+
+@media(max-width:760px) {
+    .edit-grid { grid-template-columns:repeat(2,1fr); }
+    .edit-grid .field-wide { grid-column:span 2; }
+}
+
+@media(max-width:520px) {
+    .edit-grid { grid-template-columns:1fr; }
+    .edit-grid .field-wide { grid-column:auto; }
+    .modal-edit-footer { flex-direction:column-reverse; }
+    .modal-edit-footer button { width:100%; }
+}
+
+/* ==================================
+   MODAL PDF
+================================== */
+
+.modal {
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(15,23,42,0.72);
+    backdrop-filter:blur(4px);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.modal-content {
+    width:82%;
+    height:90%;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+.close {
+    position:absolute;
+    right:12px;
+    top:8px;
+    z-index:10;
+    background:white;
+    width:32px;
+    height:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+iframe {
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+
+/* ==================================
+   MODAL ELIMINAR
+================================== */
+
+.modal-delete {
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(15,23,42,0.60);
+    backdrop-filter:blur(4px);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.modal-delete-content {
+    background:white;
+    padding:28px;
+    border-radius:12px;
+    text-align:center;
+    min-width:320px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-delete-content p {
+    font-size:16px;
+    margin-bottom:18px;
+}
+
+.btn-cancel {
+    background:#64748b;
+}
+
+.btn-confirm {
+    background:#dc2626;
+}
+
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media(max-width:1500px) {
+
+    .form-fields {
+        grid-template-columns:repeat(6,1fr);
+    }
+
+}
+
+@media(max-width:900px) {
+
+    body {
+        margin:15px;
+    }
+
+    .app-header {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+
+    .form-header {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:12px;
+    }
+
+    .form-fields {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+
+/* ==================================
+   AVISO DE INGRESO
+================================== */
+.aviso-toolbar{background:white;padding:12px 14px;margin-bottom:12px;border-radius:10px;display:flex;align-items:center;justify-content:flex-end;gap:12px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.mail-btn{background:#2563eb}
+.mail-btn:disabled{background:#94a3b8;cursor:not-allowed;transform:none;filter:none}
+.hrm-check{width:18px;height:18px;cursor:pointer;accent-color:#2563eb}
+.aviso-ok{display:inline-flex;align-items:center;color:#15803d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.aviso-pendiente{color:#94a3b8;font-size:11px}
+
+
+.form-fields{grid-template-columns: minmax(90px,.6fr) minmax(150px,1fr) minmax(220px,1.4fr) auto;align-items:end} .field input,.field select{min-width:0;width:100%} select,textarea{font:inherit;padding:9px 10px;border:1px solid #cbd5e1;border-radius:7px;background:white} #msg{color:#9a3412;font-size:13px} #msg:empty{display:none} dialog{border:0;border-radius:12px;width:min(900px,95vw);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 18px 45px #0003} dialog::backdrop{background:#0f172a99} #actions textarea{display:block;width:100%;margin:8px 0;min-height:80px} #actions input{margin:5px 0} button:disabled{background:#94a3b8;cursor:not-allowed} [hidden]{display:none!important} @media(max-width:1100px){.form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:550px){.form-fields{grid-template-columns:1fr}.filtro-container{flex-wrap:wrap}}
+body { max-width: 1200px; margin: 30px auto; width: calc(100% - 40px); }
+.app-icon { font-size: 32px; }
+@media(max-width:900px) { body { margin: 15px auto; width: calc(100% - 30px); } }
+.delete-btn { color: #c62828; background: transparent; border: 1px solid #e5b5b5; font-size: 13px; line-height: 1; padding: 8px 11px; vertical-align: middle; }
+.delete-btn:hover { background: #fde8e8; }
+.oc-actions { display:flex; align-items:center; justify-content:center; gap:6px; }
+.oc-actions button { display:inline-flex; align-items:center; justify-content:center; height:35px; box-sizing:border-box; margin:0; font-size:13px; line-height:1; }
+.request-people{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.request-people label{display:flex;align-items:center;gap:6px;font-size:13px;color:#243b53}.request-people input{accent-color:#2563eb;width:17px;height:17px}</style></head><body><div class="app-header"><div class="app-title"><div class="app-icon">$</div><div><h1>Autorizador de Compras</h1><p>Gestión y autorización de ordenes de compra</p></div></div><div style="display:flex;align-items:center;gap:10px"><button type="button" class="view-btn" id="smtpTest" hidden>Probar correo</button><div class="app-status" id="user">Conectando...</div></div></div><p id="msg" role="status"></p><div id="app" hidden><form id="newForm"><div id="create" hidden><div class="form-header"><div><h3>Nueva orden de compra</h3><p>Seleccioná el PDF y verificá los datos de la OC.</p></div></div><div class="form-fields"><div class="field field-important"><label>Número OC</label><input name="number" required></div><div class="field"><label>Proveedor</label><input name="supplier" required></div><div class="field"><label>Orden de compra (PDF)</label><input name="file" type="file" accept="application/pdf" required></div><div class="field field-button"><button class="add-btn">Solicitar autorización</button></div></div><div class="request-people"><strong>Solicitar a:</strong><label><input type="checkbox" name="requested" value="Emiliano">Emiliano</label><label><input type="checkbox" name="requested" value="Svend">Svend</label><label><input type="checkbox" name="requested" value="Pablo">Pablo</label><label><input type="checkbox" name="requested" value="Mail de Prueba">Mail de Prueba</label></div></div></form><div class="filtro-container"><input id="search" placeholder="Buscar OC o proveedor..." style="flex:1"><select id="filter"><option value="">Todos los estados</option><option>Pendiente</option><option>Autorizada</option><option>Rechazada</option><option>Enviada</option></select><button id="clear" type="button">Limpiar</button></div><div class="table-container"><table><thead><tr><th>OC</th><th>Proveedor</th><th>Autorizante</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table></div></div><dialog id="detail"><div id="info"></div><div id="actions"></div><button class="view-btn" id="close">Cerrar</button></dialog><script type="module">
+import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-functions.js";
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';import {getFirestore,collection,getDocs,doc,getDoc,runTransaction,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+const config={
+
+    apiKey:
+        "AIzaSyAuf4jScad52QQWgE0TihJypVPhKIUtwmE",
+
+    authDomain:
+        "app-remitos.firebaseapp.com",
+
+    projectId:
+        "app-remitos",
+
+    storageBucket:
+        "app-remitos.firebasestorage.app",
+
+    messagingSenderId:
+        "620026371986",
+
+    appId:
+        "1:620026371986:web:7f3e6e06b07983f3656b4b"
+
+};const fb=initializeApp(config,'portalTodo'),auth=getAuth(fb),db=getFirestore(fb);const $=id=>document.getElementById(id);let orders=[],buyer=false;msgInicial();function msgInicial(){$('msg').textContent='Recuperando sesión del portal...';}const correo=async data=>(await httpsCallable(getFunctions(fb,'us-central1'),'m14EnviarCorreo')(data)).data;const api=async(action,data={})=>{const u=auth.currentUser;if(!u)throw Error('Inicie sesión');const profile=(await getDoc(doc(db,'usuarios_portal',u.uid))).data();const admin=u.email==='compras@mecanica14.com';if(!profile?.activo||(!admin&&!profile.permisos?.autorizador))throw Error('Sin permiso de acceso al Autorizador');const col=collection(db,'ordenes_compra_m14_prueba');const buyer=admin;const r=data.id?doc(col,data.id):null;
+if(action==='list')return (await getDocs(col)).docs.map(x=>({id:x.id,...x.data()})).filter(x=>buyer||x.status==='Pendiente'||x.approverUid===u.uid);
+if(action==='users'){return ['Svend','Emiliano','Pablo','Mail de Prueba'].map(name=>({uid:name,name}));}
+if(action==='create'){if(!buyer)throw Error('Solo Compras');const {pdf,...fields}=data;const ref=doc(col);const batch=writeBatch(db);const chunks=pdf.match(/.{1,400000}/g)||[];batch.set(ref,{...fields,approverEmail:"",approverUid:"",approverName:"",status:'Pendiente',created:new Date().toISOString(),notification:'No requerida',history:[{at:new Date().toISOString(),email:u.email,action:'Creada'}],chunks:chunks.length});chunks.forEach((part,i)=>batch.set(doc(ref,'pdf',String(i)),{part}));await batch.commit();return ref.id;}
+if(action==='delete'){if(!buyer)throw Error('Solo Compras puede eliminar OC');await runTransaction(db,async t=>{const snap=await t.get(r);if(!snap.exists())throw Error('La OC ya no existe');const o=snap.data();const count=Number(o.chunks||0);if(!Number.isInteger(count)||count<0||count>100)throw Error('Cantidad de partes PDF inválida');for(let i=0;i<count;i++)t.delete(doc(r,'pdf',String(i)));t.delete(r);});return;}
+if(action==='pdf'){const o=(await getDoc(r)).data();if(!o||(!buyer&&o.status!=='Pendiente'&&o.approverUid!==u.uid))throw Error('Sin acceso');const parts=await Promise.all(Array.from({length:o.chunks},(_,i)=>getDoc(doc(r,'pdf',String(i)))));return {pdf:parts.map(x=>x.data().part).join('')};}
+if(action==='decide'){await runTransaction(db,async t=>{const o=(await t.get(r)).data();if(!o||o.status!=='Pendiente'||!['Svend','Emiliano','Pablo','Mail de Prueba'].includes(data.approverUid))throw Error('Seleccioná un autorizante válido.');if(!data.approve&&!data.note.trim())throw Error('Ingrese motivo de rechazo');t.update(r,{approverUid:u.uid,approverEmail:u.email,approverName:data.approverUid,status:data.approve?'Autorizada':'Rechazada',decisionNotification:'Pendiente',history:[...o.history,{at:new Date().toISOString(),email:u.email,action:data.approve?'Autorizada':'Rechazada',note:data.note}]});});return;}
+throw Error('SMTP todavía no configurado');};const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const msg=t=>$('msg').textContent=t;async function run(fn){try{msg('Procesando...');await fn();msg('');}catch(e){msg(e.message);if($('detail').open)alert(e.message);}}function render(){const q=$('search').value.toLowerCase(),f=$('filter').value;$('rows').innerHTML=orders.filter(o=>(!f||o.status===f)&&`${o.number} ${o.supplier}`.toLowerCase().includes(q)).map(o=>`<tr><td>${esc(o.number)}</td><td>${esc(o.supplier)}</td><td>${esc(o.approverName||o.requested?.join(', ')||o.approverEmail||'—')}</td><td>${esc(o.status)}</td><td><div class="oc-actions"><button class="view-btn" data-id="${esc(o.id)}">${o.status==='Pendiente'?'Autorizar / Rechazar':'Ver'}</button>${buyer?` <button class="delete-btn" data-delete="${esc(o.id)}" title="Eliminar OC" aria-label="Eliminar OC">Eliminar</button>`:''}</div></td></tr>`).join('');$('rows').querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>detail(orders.find(o=>o.id===b.dataset.id)));$('rows').querySelectorAll('button[data-delete]').forEach(b=>b.onclick=()=>{const o=orders.find(o=>o.id===b.dataset.delete);if(!o||!confirm('¿Eliminar definitivamente la OC '+o.number+' y su PDF?'))return;run(async()=>{b.disabled=true;try{await api('delete',{id:o.id});await load()}finally{b.disabled=false}})});}async function load(){orders=await api('list');orders.sort((a,b)=>b.created.localeCompare(a.created));render();}function btn(text,fn){const b=document.createElement('button');b.textContent=text;b.className="add-btn";b.style.margin="4px";b.onclick=()=>run(async()=>{b.disabled=true;try{await fn()}finally{b.disabled=false}});$('actions').append(b);}async function detail(o){$('info').innerHTML=`<h2>OC ${esc(o.number)}</h2><p>${esc(o.supplier)} · ${esc(o.status)}</p><p>Solicitud a: ${esc(o.requested?.join(', ')||'—')} · ${esc(o.requestedAt?new Date(o.requestedAt).toLocaleString('es-AR'):'Sin envío registrado')}</p><h3>Historial</h3>${o.history.map(h=>`<p>${esc(new Date(h.at).toLocaleString('es-AR'))} · ${esc(h.email)} · ${esc(h.action)} ${esc(h.note)}</p>`).join('')}`;$('actions').replaceChildren();btn('Ver PDF original',async()=>{const r=await api('pdf',{id:o.id});const b=Uint8Array.from(atob(r.pdf),c=>c.charCodeAt(0));const u=URL.createObjectURL(new Blob([b],{type:'application/pdf'}));const frame=document.createElement('iframe');frame.src=u;frame.style.height='55vh';$('info').append(frame);$('detail').addEventListener('close',()=>URL.revokeObjectURL(u),{once:true})});if(o.status==='Pendiente'){if(buyer){const picks=document.createElement('div');picks.className='request-people';for(const name of ['Emiliano','Svend','Pablo','Mail de Prueba']){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=name;c.checked=(o.requested||[]).includes(name);l.append(c,name);picks.append(l)}$('actions').append(picks);btn(o.requestedAt?'Reenviar solicitud':'Enviar solicitud',async()=>{const names=[...picks.querySelectorAll('input:checked')].map(c=>c.value);if(!names.length)throw Error('Seleccioná al menos un autorizante');if(!confirm('¿Enviar solicitud a '+names.join(', ')+'?'))return;await correo({id:o.id,action:'request',names});$('detail').close();await load();alert('Solicitud enviada.');});}const select=document.createElement('select');select.add(new Option('Seleccioná quién autorizó o rechazó',''));for(const a of await api('users'))select.add(new Option(a.name||a.email,a.uid));const label=document.createElement('label');label.textContent='Autorizante';label.style.display='block';label.style.marginTop='12px';select.style.minWidth='220px';$('actions').append(label,select);const n=document.createElement('textarea');n.placeholder='Observaciones / motivo de rechazo';$('actions').append(n);for(const yes of [true,false])btn(yes?'Autorizar':'Rechazar',async()=>{if(!confirm(yes?'¿Autorizar OC?':'¿Rechazar OC?'))return;await api('decide',{id:o.id,approve:yes,note:n.value,approverUid:select.value});$('detail').close();await load();alert('Decisión registrada.');});}if(buyer&&o.status==='Autorizada'){const s=document.createElement('input'),t=document.createElement('textarea');s.value='Orden de Compra N.º '+o.number+' – Mecánica 14';s.style.width='100%';t.value='Estimados,\n\nAdjunto Orden de Compra para su procesamiento. Por favor, confirmar recepción y fecha de entrega prevista.\n\nMuchas gracias.\nSector Compras – Mecánica 14';const to=document.createElement('input');to.type='email';to.placeholder='Correo del proveedor';to.style.width='100%';$('actions').append(to,s,t);const cc=document.createElement('input');cc.type='email';cc.placeholder='CC (opcional)';$('actions').append(cc);btn('Enviar OC al proveedor',async()=>{if(!to.value||!to.checkValidity()||!cc.checkValidity())throw Error('Revisá los correos');if(!confirm('¿Enviar OC a '+to.value+'?'))return;await correo({id:o.id,action:'send',to:to.value,cc:cc.value,subject:s.value,body:t.value});$('detail').close();await load();alert('Correo enviado.');});}$('detail').showModal();}$('close').onclick=()=>$('detail').close();$('search').oninput=render;$('filter').onchange=render;onAuthStateChanged(auth,u=>{ $('app').hidden=true;if(!u){msg('No se detecta la sesión del Portal M14. Abrí el Autorizador desde el portal con tu sesión iniciada.');return;}$('user').textContent='Sistema OC';$('smtpTest').hidden=u.email!=='compras@mecanica14.com';run(async()=>{await load();$('app').hidden=false;onSnapshot(collection(db,'ordenes_compra_m14_prueba'),snap=>{orders=snap.docs.map(x=>({id:x.id,...x.data()})).filter(x=>u.email==='compras@mecanica14.com'||x.status==='Pendiente'||x.approverUid===u.uid);orders.sort((a,b)=>b.created.localeCompare(a.created));render()},e=>msg(e.message));buyer=u.email==='compras@mecanica14.com';render();$('create').hidden=!buyer;$('newForm').hidden=!buyer;})});$('newForm').elements.file.addEventListener('change',e=>{const f=e.target.form,file=e.target.files[0];if(!file)return;const m=file.name.replace(/\.pdf$/i,'').match(/^OC\s*[-_]?\s*(\d+)\s*[-_]?\s+(.+)$/i);f.elements.number.value=m?m[1]:'';f.elements.supplier.value=m?m[2].trim():'';});$('newForm').onsubmit=e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');run(async()=>{b.disabled=true;try{const fd=new FormData(f),d=Object.fromEntries(fd);d.requested=fd.getAll('requested');if(!d.requested.length)throw Error('Seleccioná al menos un autorizante');if(d.file.size>5242880)throw Error('PDF mayor a 5 MB');d.pdf=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(d.file)});delete d.file;const id=await api('create',d);f.reset();await load();try{await correo({id,action:'request',names:d.requested});alert('OC registrada y solicitud enviada.')}catch(e){alert('OC registrada. No se confirmó el envío: '+e.message+'. Podés reintentar desde la OC.')}await load()}finally{b.disabled=false}})};
+
+$('clear').onclick=()=>{$('search').value='';$('filter').value='';render()};
+$('smtpTest').onclick=async()=>{const b=$('smtpTest');b.disabled=true;msg('Verificando conexion SMTP...');try{const r=await httpsCallable(getFunctions(fb,'us-central1'),'m14VerificarCorreo')({});msg(r.data.mensaje);alert(r.data.mensaje);}catch(e){msg('SMTP: '+e.message+' ('+e.code+')');alert($('msg').textContent);}finally{b.disabled=false;}};
+</script></body></html>
